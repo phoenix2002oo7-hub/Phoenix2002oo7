@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIM | IISER Aptitude Test Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🧠 AIM</div>
+    <nav>
+      <a href="#courses">Courses</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#faq">FAQ</a>
+      <a class="admin-link" href="admin.html">Admin Panel</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero card colorful">
+      <div>
+        <p class="eyebrow">IISER Aptitude Test Preparation</p>
+        <h1>Learn smarter with AIM</h1>
+        <p>Free enrollment, playful learning streaks, mock tests, rank tracking, and revision-focused notes with previous year papers.</p>
+        <div class="hero-actions">
+          <button class="btn primary" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">Register as Student</button>
+          <a href="#preview" class="btn ghost">Interactive Preview</a>
+        </div>
+      </div>
+      <div class="hero-badges">
+        <span>🎯 IIT/IISER style mocks</span>
+        <span>📈 Progress tracker</span>
+        <span>🤖 AIM Buddy chatbot</span>
+      </div>
+    </section>
+
+    <section id="register" class="card">
+      <h2>Student Registration</h2>
+      <form id="studentForm" class="grid-form">
+        <label>Name <input required id="studentName" placeholder="Your name" /></label>
+        <label>Email <input required type="email" id="studentEmail" placeholder="you@example.com" /></label>
+        <button class="btn primary" type="submit">Create Free Account</button>
+      </form>
+      <p id="studentGreeting" class="muted"></p>
+    </section>
+
+    <section id="preview" class="card colorful">
+      <h2>Interactive Course Preview</h2>
+      <div class="preview-tabs">
+        <button class="chip active" data-preview="video">Video + Notes</button>
+        <button class="chip" data-preview="test">Mock Test Rank</button>
+        <button class="chip" data-preview="pyq">Previous Year Questions</button>
+      </div>
+      <div id="previewContent" class="preview-content"></div>
+    </section>
+
+    <section id="courses" class="card">
+      <div class="section-title">
+        <h2>Courses</h2>
+        <p>Enroll for free and keep your streak alive.</p>
+      </div>
+      <div id="courseGrid" class="course-grid"></div>
+    </section>
+
+    <section id="dashboard" class="card">
+      <h2>Your Dashboard</h2>
+      <div id="enrolledCourses" class="stack"></div>
+      <div class="leaderboard">
+        <h3>Mock Test Ranking</h3>
+        <ol id="rankList"></ol>
+      </div>
+    </section>
+
+    <section id="faq" class="card">
+      <h2>FAQ</h2>
+      <div class="accordion">
+        <details>
+          <summary>Is AIM free for students?</summary>
+          <p>Yes. Every student can enroll in available courses for free.</p>
+        </details>
+        <details>
+          <summary>How is progress tracked?</summary>
+          <p>Each completed video updates your progress bar automatically in the dashboard.</p>
+        </details>
+        <details>
+          <summary>Can I view previous year papers?</summary>
+          <p>Yes, every module can include notes, key points, and previous year question papers.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div class="chatbot card" id="chatbot">
+    <div class="chat-head">🤖 AIM Buddy</div>
+    <div id="chatMessages" class="chat-messages">
+      <div class="bot">Ask me study tips, time-table plans, or topic suggestions!</div>
+    </div>
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" placeholder="Type your question..." required />
+      <button class="btn primary" type="submit">Send</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

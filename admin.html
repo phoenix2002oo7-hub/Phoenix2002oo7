@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIM Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">⚙️ AIM Admin</div>
+    <nav>
+      <a href="index.html">Student View</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card colorful">
+      <h1>Course & Mock Test Management</h1>
+      <p>Create courses with videos, notes, key points, references, and previous year papers.</p>
+    </section>
+
+    <section class="card">
+      <h2>Create New Course</h2>
+      <form id="courseForm" class="grid-form">
+        <label>Course title <input id="courseTitle" required placeholder="Biology Crash Course" /></label>
+        <label>Category <input id="courseCategory" required placeholder="Biology" /></label>
+        <label>Thumbnail URL <input id="thumbUrl" placeholder="https://..." /></label>
+        <label>Thumbnail upload <input id="thumbFile" type="file" accept="image/*" /></label>
+        <label>Video title <input id="videoTitle" required placeholder="Cell Division" /></label>
+        <label>Video URL <input id="videoUrl" required placeholder="https://www.youtube.com/embed/..." /></label>
+        <label>Study note <textarea id="studyNote" required placeholder="Concept summary"></textarea></label>
+        <label>Key points (comma separated) <input id="keyPoints" placeholder="Mitosis, Meiosis" /></label>
+        <label>Reference material link <input id="reference" placeholder="PDF/Drive link" /></label>
+        <label>Previous year paper link <input id="pyq" placeholder="Paper URL" /></label>
+        <button class="btn primary" type="submit">Add Course</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Create Mock Test</h2>
+      <form id="mockForm" class="grid-form">
+        <label>Course title <input id="mockCourse" required placeholder="Biology Crash Course" /></label>
+        <label>Mock test name <input id="mockName" required placeholder="Mock 1" /></label>
+        <label>Max Marks <input id="maxMarks" type="number" min="1" required value="60" /></label>
+        <button class="btn primary" type="submit">Create Mock Test</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Current Catalog</h2>
+      <div id="adminCourses" class="stack"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
